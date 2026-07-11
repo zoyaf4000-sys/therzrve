@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rzrve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ivory: #FBF8F2;
+    --ivory-deep: #F3EEE3;
+    --matcha: #AFC49B;
+    --matcha-soft: #D7E3CC;
+    --matcha-deep: #7C9473;
+    --pink: #F3D9DE;
+    --pink-deep: #E7B8C3;
+    --ink: #3C362C;
+    --ink-soft: #6B6355;
+    --gold: #C9A96E;
+  }
+
+  *{ box-sizing: border-box; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  html, body{
+    margin:0;
+    padding:0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body{
+    min-height: 100vh;
+    display:flex;
+    justify-content:center;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- Ambient background ---------- */
+  .ambient{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+
+  .ambient::before,
+  .ambient::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter: blur(60px);
+    opacity:.55;
+  }
+
+  .ambient::before{
+    width:340px; height:340px;
+    background: var(--matcha-soft);
+    top:-120px; left:-90px;
+    animation: drift1 22s ease-in-out infinite;
+  }
+
+  .ambient::after{
+    width:300px; height:300px;
+    background: var(--pink);
+    bottom:-100px; right:-80px;
+    animation: drift2 26s ease-in-out infinite;
+  }
+
+  @keyframes drift1{
+    0%,100%{ transform: translate(0,0) scale(1); }
+    50%{ transform: translate(30px,40px) scale(1.08); }
+  }
+  @keyframes drift2{
+    0%,100%{ transform: translate(0,0) scale(1); }
+    50%{ transform: translate(-25px,-30px) scale(1.05); }
+  }
+
+  .sparkle{
+    position:absolute;
+    color: var(--gold);
+    font-size: 14px;
+    opacity:0;
+    animation: twinkle 3.6s ease-in-out infinite;
+    user-select:none;
+  }
+  .sparkle svg{ width: 100%; height: 100%; display:block; }
+
+  @keyframes twinkle{
+    0%, 100%{ opacity:0; transform: scale(.6) rotate(0deg); }
+    50%{ opacity:.85; transform: scale(1) rotate(8deg); }
+  }
+
+  /* ---------- Page shell ---------- */
+  .page{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:460px;
+    padding: 64px 28px 48px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  /* ---------- Header ---------- */
+  .crest{
+    width:46px; height:46px;
+    margin-bottom:22px;
+    opacity:.9;
+  }
+
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:400;
+    font-size: 44px;
+    letter-spacing: 0.16em;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  .rule{
+    width:36px;
+    height:1px;
+    background: var(--matcha-deep);
+    opacity:.6;
+    margin: 14px 0 18px;
+  }
+
+  .subtitle{
+    font-weight:300;
+    font-size: 15.5px;
+    line-height:1.65;
+    color: var(--ink-soft);
+    max-width: 320px;
+    margin: 0 0 46px;
+  }
+
+  .subtitle em{
+    font-style:italic;
+    color: var(--matcha-deep);
+  }
+
+  /* ---------- Features ---------- */
+  .features{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom: 50px;
+  }
+
+  .feature{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(175,196,155,0.35);
+    border-radius: 18px;
+    padding: 16px 20px;
+    text-align:left;
+    backdrop-filter: blur(6px);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+
+  .feature:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(124,148,115,0.14);
+    border-color: rgba(175,196,155,0.7);
+  }
+
+  .feature .icon{
+    width:38px; height:38px;
+    flex-shrink:0;
+    border-radius:50%;
+    background: var(--matcha-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 17px;
+  }
+
+  .feature:nth-child(2) .icon{ background: var(--pink); }
+  .feature:nth-child(3) .icon{ background: var(--ivory-deep); }
+  .feature:nth-child(4) .icon{ background: var(--matcha-soft); }
+
+  .feature .label{
+    font-size: 14.5px;
+    font-weight:400;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+  }
+
+  /* ---------- Signup ---------- */
+  .signup{
+    width:100%;
+    background: linear-gradient(165deg, rgba(255,255,255,0.7), rgba(255,255,255,0.35));
+    border: 1px solid rgba(199,169,110,0.35);
+    border-radius: 24px;
+    padding: 34px 26px 30px;
+    margin-bottom: 46px;
+  }
+
+  .signup h2{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size: 25px;
+    letter-spacing:0.03em;
+    margin: 0 0 10px;
+  }
+
+  .signup p{
+    font-weight:300;
+    font-size: 13.5px;
+    line-height:1.6;
+    color: var(--ink-soft);
+    margin: 0 0 24px;
+  }
+
+  form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  input[type="email"]{
+    width:100%;
+    padding: 15px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(175,196,155,0.55);
+    background: var(--ivory);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    font-size: 14px;
+    color: var(--ink);
+    outline:none;
+    transition: border-color .3s ease, box-shadow .3s ease;
+  }
+
+  input[type="email"]::placeholder{ color:#B4AC9C; }
+
+  input[type="email"]:focus{
+    border-color: var(--matcha-deep);
+    box-shadow: 0 0 0 4px rgba(175,196,155,0.25);
+  }
+
+  button.cta{
+    position:relative;
+    overflow:hidden;
+    padding: 15px 20px;
+    border-radius: 999px;
+    border:none;
+    cursor:pointer;
+    font-family:'Jost', sans-serif;
+    font-weight:500;
+    font-size: 13.5px;
+    letter-spacing: 0.12em;
+    text-transform:uppercase;
+    color: var(--ivory);
+    background: linear-gradient(120deg, var(--matcha-deep), #8FAE82);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  button.cta:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(124,148,115,0.35);
+  }
+
+  button.cta:active{ transform: translateY(0); }
+
+  button.cta::after{
+    content:"";
+    position:absolute;
+    top:0; left:-60%;
+    width:40%; height:100%;
+    background: rgba(255,255,255,0.35);
+    transform: skewX(-20deg);
+    animation: shine 4.5s ease-in-out infinite;
+  }
+
+  @keyframes shine{
+    0%{ left:-60%; }
+    35%{ left:130%; }
+    100%{ left:130%; }
+  }
+
+  .confirm{
+    font-size:12.5px;
+    color: var(--matcha-deep);
+    font-weight:400;
+    margin-top: 4px;
+    opacity:0;
+    height:0;
+    transition: opacity .4s ease;
+  }
+
+  .confirm.show{ opacity:1; height:auto; }
+
+  /* ---------- Footer links ---------- */
+  .links{
+    display:flex;
+    justify-content:center;
+    width:100%;
+  }
+
+  .links a{
+    flex:0 0 auto;
+    min-width: 160px;
+    text-decoration:none;
+    text-align:center;
+    padding: 13px 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(60,54,44,0.15);
+    color: var(--ink);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight:400;
+    transition: all .3s ease;
+  }
+
+  .links a:hover{
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: var(--ink);
+  }
+
+  footer{
+    margin-top: 40px;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: #B4AC9C;
+    text-transform: uppercase;
+  }
+
+  @media (max-width:360px){
+    h1{ font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient" id="ambient"></div>
+
+<div class="page">
+
+  <svg class="crest" viewBox="0 0 48 48" fill="none">
+    <circle cx="24" cy="24" r="22.5" stroke="#C9A96E" stroke-width="1"/>
+    <path d="M24 14c3 4 3 7 0 10c-3-3-3-6 0-10z" fill="#AFC49B"/>
+    <path d="M24 24c3 4 3 7 0 10c-3-3-3-6 0-10z" fill="#E7B8C3"/>
+  </svg>
+
+  <h1>THE RZRVE</h1>
+  <div class="rule"></div>
+  <p class="subtitle">Networking for the girlies that want to build businesses and <em>romanticize life.</em></p>
+
+  <div class="features">
+    <div class="feature">
+      <div class="icon">🍵</div>
+      <div class="label">Matcha &amp; Coffee Circles</div>
+    </div>
+    <div class="feature">
+      <div class="icon">🛍️</div>
+      <div class="label">Fun Networking Groups</div>
+    </div>
+    <div class="feature">
+      <div class="icon">🎾</div>
+      <div class="label">Padel &amp; Pilates Meetups</div>
+    </div>
+    <div class="feature">
+      <div class="icon">✨</div>
+      <div class="label">Weekly Updates You Can't Miss</div>
+    </div>
+  </div>
+
+  <div class="signup">
+    <h2>Get on the Rzrve List.</h2>
+    <p>The rzrve list is currently private. Drop your email to secure weekly insider career opportunities.</p>
+    <form action="https://formspree.io/f/meeyjgjv" method="POST">
+      <input type="email" id="emailInput" name="email" placeholder="you@email.com" required>
+      <button type="submit" class="cta">Submit</button>
+      <div class="confirm" id="confirmMsg">✧ You're on the list. We'll be in touch soon.</div>
+    </form>
+  </div>
+
+  <div class="links">
+    <a href="https://www.instagram.com/therzrve/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+
+  <footer>&copy; The Rzrve — By invitation, always</footer>
+
+</div>
+
+</body>
+</html>
